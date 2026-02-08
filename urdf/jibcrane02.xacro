@@ -1,0 +1,84 @@
+<?xml version="1.0" ?>
+<robot name="jibcrane02" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="materials.xacro" />
+<xacro:include filename="jibcrane02.trans" />
+<xacro:include filename="jibcrane02.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="1.049464504378815e-15 5.247322521894075e-16 20.454373204929325" rpy="0 0 0"/>
+    <mass value="1141219.641303072"/>
+    <inertia ixx="199561223.30716" iyy="199561223.30716" izz="901163.487825" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="../meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="../meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="slewing_stand_link_1">
+  <inertial>
+    <origin xyz="-0.41972594370298666 1.3664635906176998e-05 1.4609343364543577" rpy="0 0 0"/>
+    <mass value="1012316.0180058603"/>
+    <inertia ixx="10251377.669034" iyy="15335465.116327" izz="15333322.981741" ixy="-5.80604" iyz="-14.373322" ixz="1970815.478431"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0 -0.0 -43.5" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="../meshes/slewing_stand_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0 -0.0 -43.5" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="../meshes/slewing_stand_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="jibarm_link_1">
+  <inertial>
+    <origin xyz="21.858339971310567 1.9986678669163924 -0.05688492906539011" rpy="0 0 0"/>
+    <mass value="822391.8552878742"/>
+    <inertia ixx="2873613.531562" iyy="224220496.11914" izz="225293766.303914" ixy="3444.163368" iyz="-4950.080027" ixz="1258320.60409"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0 2.0 -46.0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="../meshes/jibarm_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0 2.0 -46.0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="../meshes/jibarm_link_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="slewing_joint" type="continuous">
+  <origin xyz="0.0 0.0 43.5" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="slewing_stand_link_1"/>
+  <axis xyz="0.0 0.0 1.0"/>
+</joint>
+
+<joint name="luffing_joint" type="continuous">
+  <origin xyz="-0.0 -2.0 2.5" rpy="0 0 0"/>
+  <parent link="slewing_stand_link_1"/>
+  <child link="jibarm_link_1"/>
+  <axis xyz="0.0 -1.0 0.0"/>
+</joint>
+
+</robot>
